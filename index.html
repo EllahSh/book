@@ -24,6 +24,7 @@
     --ink:#22345f;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     font-family:'Heebo',sans-serif;
     background:var(--sea);
@@ -83,18 +84,19 @@
   }
   .btn svg{flex:0 0 auto}
   .float-cta{
-    position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;
+    position:fixed;top:12px;left:12px;z-index:50;
     display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
     background:var(--pink);color:var(--ink);text-decoration:none;
     font-weight:800;font-size:.95rem;padding:10px 22px;border-radius:30px;
     box-shadow:0 4px 14px rgba(21,33,66,.4);
     transition:opacity .3s;
   }
-  .float-cta:active{transform:translateX(-50%) scale(.98)}
+  .float-cta:active{transform:scale(.98)}
   .float-cta.hidden{opacity:0;pointer-events:none}
   .socials{display:flex;gap:10px;margin-bottom:10px}
   .socials .btn{flex:1 1 0}
   .note{font-size:.8rem;font-weight:300;color:var(--sea);margin-top:8px;text-align:center}
+  #card-order{scroll-margin-top:14px}
   .order{display:flex;gap:14px;align-items:flex-start}
   .order img{
     width:84px;border-radius:6px;flex:0 0 auto;
@@ -122,7 +124,7 @@
 </head>
 <body>
 
-<a class="float-cta" id="link-order-top" href="https://headstart.co.il/project/89130" target="_blank" rel="noopener">להזמין עותק</a>
+<a class="float-cta" id="link-order-top" href="#card-order">להזמין עותק</a>
 
 <div class="hero"><img src="cover-band.jpg" alt="איור הכריכה: עיירה על חוף הים וכדור פורח"></div>
 
