@@ -82,6 +82,18 @@
     margin-top:8px;padding:10px;
   }
   .btn svg{flex:0 0 auto}
+  .float-cta{
+    position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    background:var(--pink);color:var(--ink);text-decoration:none;
+    font-weight:800;font-size:.95rem;padding:10px 22px;border-radius:30px;
+    box-shadow:0 4px 14px rgba(21,33,66,.4);
+    transition:opacity .3s;
+  }
+  .float-cta:active{transform:translateX(-50%) scale(.98)}
+  .float-cta.hidden{opacity:0;pointer-events:none}
+  .socials{display:flex;gap:10px;margin-bottom:10px}
+  .socials .btn{flex:1 1 0}
   .note{font-size:.8rem;font-weight:300;color:var(--sea);margin-top:8px;text-align:center}
   .order{display:flex;gap:14px;align-items:flex-start}
   .order img{
@@ -100,9 +112,17 @@
     font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;
   }
   .copied.show{opacity:1}
+  .copied.wide{
+    width:min(360px,calc(100vw - 32px));
+    border-radius:14px;padding:12px 16px;
+    font-size:.85rem;font-weight:300;line-height:1.5;text-align:right;
+  }
+  .copied.wide b{display:block;color:var(--pink);font-weight:600;font-size:.8rem;margin-bottom:3px}
 </style>
 </head>
 <body>
+
+<a class="float-cta" id="link-order-top" href="https://headstart.co.il/project/89130" target="_blank" rel="noopener">להזמין עותק</a>
 
 <div class="hero"><img src="cover-band.jpg" alt="איור הכריכה: עיירה על חוף הים וכדור פורח"></div>
 
@@ -136,12 +156,22 @@
   <div class="card">
     <h2>לשתף ברשתות חברתיות</h2>
     <p>תמונה של הספר מהזווית שלכם, עם שורה אחת משלכם, שווה יותר מכל פרסומת. אפשר לתייג אותי.</p>
+    <div class="socials">
+      <a class="btn alt" id="link-facebook" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        פייסבוק
+      </a>
+      <a class="btn alt" id="link-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        אינסטגרם
+      </a>
+    </div>
     <button class="btn alt" id="btn-story">להעתיק טקסט מוכן לשיתוף</button>
-    <p class="note">מצלמים את העותק שלכם, מדביקים את הטקסט, מפרסמים.</p>
+    <p class="note">באינסטגרם אין שיתוף אוטומטי, אז הכפתור מעתיק את הטקסט ופותח את האפליקציה. נשאר רק להדביק בסטורי או בפוסט.</p>
   </div>
 
   <!-- 4. הזמנת עותק -->
-  <div class="card">
+  <div class="card" id="card-order">
     <h2>להזמין עותק</h2>
     <div class="order">
       <img src="cover-web.jpg" alt="כריכת הספר עד החתונה זה יעבור">
@@ -185,17 +215,45 @@ function setLink(id, url){
 setLink('link-simania', LINKS.simania);
 document.getElementById('link-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(LINKS.recommend);
 document.getElementById('link-order-wa').href = 'https://wa.me/' + LINKS.orderPhone + '?text=' + encodeURIComponent(LINKS.orderText);
+document.getElementById('link-facebook').href =
+  'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL + '?s=social');
 
-document.getElementById('btn-story').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(LINKS.story); toast('הטקסט הועתק'); }
-  catch(e){ prompt('להעתיק ידנית:', LINKS.story); }
-});
+async function copyStory(){
+  try { await navigator.clipboard.writeText(LINKS.story); toastCopied(LINKS.story); return true; }
+  catch(e){ prompt('להעתיק ידנית:', LINKS.story); return false; }
+}
+document.getElementById('btn-story').addEventListener('click', copyStory);
+// לאינסטגרם אין קישור שיתוף כמו לפייסבוק: הקישור פותח את האפליקציה,
+// וההעתקה רצה באותה לחיצה. לא מחכים לה, כדי שהניווט לא ייחסם כחלון קופץ.
+document.getElementById('link-instagram').addEventListener('click', () => { copyStory(); });
 
+/* הכפתור הצף נעלם כשכרטיס ההזמנה עצמו על המסך, כדי לא להכפיל */
+new IntersectionObserver(entries => {
+  document.getElementById('link-order-top').classList.toggle('hidden', entries[entries.length - 1].isIntersecting);
+}).observe(document.getElementById('card-order'));
+
+let toastTimer;
+function showToast(ms){
+  const t = document.getElementById('copied');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
 function toast(msg){
   const t = document.getElementById('copied');
+  t.classList.remove('wide');
   t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
+  showToast(2200);
+}
+/* חיווי העתקה: מציג לכמה שניות את הטקסט שהועתק ונעלם לבד */
+function toastCopied(text){
+  const t = document.getElementById('copied');
+  t.textContent = '';
+  const title = document.createElement('b');
+  title.textContent = 'הועתק:';
+  t.append(title, document.createTextNode(text));
+  t.classList.add('wide');
+  showToast(5000);
 }
 
 /* ======== מדידה (GoatCounter, חינמי, בלי עוגיות) ========
@@ -205,7 +263,7 @@ function toast(msg){
    מדידת מקור הגעה: לכל ערוץ נותנים כתובת עם פרמטר, למשל
    ?s=card (כרטיס מודפס) ?s=chat (תגובה בוואטסאפ) ?s=event (ההשקה)
    GoatCounter מציג כל וריאציה כעמוד נפרד, אז הפילוח מגיע בחינם. */
-document.querySelectorAll('a.btn, button.btn').forEach(el => {
+document.querySelectorAll('a.btn, button.btn, .float-cta').forEach(el => {
   el.addEventListener('click', () => {
     if(window.goatcounter && window.goatcounter.count){
       window.goatcounter.count({path: 'click-' + el.id, event: true});
