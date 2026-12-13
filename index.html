@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אהבתם את הספר? | עד החתונה זה יעבור</title>
+<meta name="description" content="סיימתם לקרוא את 'עד החתונה זה יעבור'? כמה דרכים קטנות לעזור לספר להגיע לעוד קוראים.">
+<meta property="og:title" content="אהבתם את הספר?">
+<meta property="og:description" content="יצאתי לחפש חתונות ומצאתי מנוחה: ספר על זוגיות, ציפיות, בית, וכוחו של שברון לב. ספרים טובים עוברים מפה לאוזן.">
+<meta property="og:image" content="https://ellahsh.github.io/book/cover-web.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* צבעים מדויקים מתוך כריכת הספר */
+    --sky:#d0d6e3;    /* תכלת הרקע העליון של הכריכה */
+    --sea:#426ab3;    /* הכחול של הים ושל שם המחברת */
+    --sea-deep:#3a5ea2;
+    --pink:#f8aaa0;   /* הוורוד של כותרת הספר */
+    --cream:#fdfbf8;
+    --ink:#22345f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Heebo',sans-serif;
+    background:var(--sea);
+    color:var(--ink);
+  }
+  .hero{
+    width:100%;
+    height:clamp(200px, 70vw, 340px);
+    display:flex;justify-content:center;overflow:hidden;
+    /* ההמשכים משני צידי האיור: שמיים למעלה, ים למטה, באותם צבעים בדיוק */
+    background:linear-gradient(180deg,var(--sky) 0%,var(--sky) 66.9%,var(--sea) 67.1%,var(--sea) 100%);
+  }
+  .hero img{
+    height:100%;width:auto;max-width:100%;display:block;
+    object-fit:contain;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+  }
+  .wrap{
+    max-width:440px;margin:0 auto;
+    padding:4px 22px 48px;
+  }
+  h1{
+    color:var(--pink);
+    font-weight:800;font-size:2.1rem;line-height:1.2;
+    text-align:center;margin-bottom:10px;
+    text-shadow:0 1px 0 rgba(34,52,95,.25);
+  }
+  .sub{
+    text-align:center;font-size:1.02rem;font-weight:300;line-height:1.55;
+    margin-bottom:26px;color:#eef1f7;
+  }
+  .sub b{font-weight:600;color:#fff}
+  .card{
+    background:var(--cream);
+    border-radius:18px;
+    padding:18px 16px;
+    margin-bottom:14px;
+    box-shadow:0 4px 18px rgba(21,33,66,.25);
+  }
+  .card h2{font-size:1.08rem;font-weight:800;margin-bottom:4px;color:var(--sea)}
+  .card p{font-size:.92rem;font-weight:300;line-height:1.5;margin-bottom:12px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    text-align:center;text-decoration:none;
+    background:var(--pink);color:var(--ink);
+    font-family:inherit;font-weight:600;font-size:1.02rem;
+    padding:13px 10px;border-radius:12px;border:none;cursor:pointer;
+    transition:transform .06s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.alt{background:var(--sea);color:#fff}
+  .btn.ghost{
+    background:transparent;color:var(--sea);
+    border:1.5px solid var(--sea);font-weight:400;font-size:.92rem;
+    margin-top:8px;padding:10px;
+  }
+  .btn svg{flex:0 0 auto}
+  .note{font-size:.8rem;font-weight:300;color:var(--sea);margin-top:8px;text-align:center}
+  .order{display:flex;gap:14px;align-items:flex-start}
+  .order img{
+    width:84px;border-radius:6px;flex:0 0 auto;
+    box-shadow:0 3px 10px rgba(21,33,66,.3);
+  }
+  .order .grow{flex:1 1 auto}
+  footer{
+    text-align:center;color:#eef1f7;font-weight:300;
+    margin-top:30px;font-size:.98rem;line-height:1.7;
+  }
+  footer .heart{color:var(--pink)}
+  .copied{
+    position:fixed;bottom:24px;right:50%;transform:translateX(50%);
+    background:var(--ink);color:#fff;padding:10px 22px;border-radius:30px;
+    font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .copied.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="hero"><img src="cover-band.jpg" alt="איור הכריכה: עיירה על חוף הים וכדור פורח"></div>
+
+<div class="wrap">
+
+  <h1>אהבתם את הספר?</h1>
+  <p class="sub">
+    אם <b>"עד החתונה זה יעבור"</b> הצחיק אתכם, ריגש אתכם או נשאר איתכם גם אחרי שסגרתם אותו,
+    הדבר הכי גדול שאפשר לעשות בשבילו הוא לעזור לו להגיע לעוד מישהו.
+    כל אחת מהאפשרויות כאן לוקחת דקה או פחות.
+  </p>
+
+  <!-- 1. ביקורת -->
+  <div class="card">
+    <h2>לכתוב ביקורת</h2>
+    <p>ביקורות הן הדרך שבה קוראים שלא מכירים אותי מחליטים לתת לספר צ'אנס. גם שתי שורות שוות זהב. ואם כבר כתבתם לי הודעה יפה, אפשר פשוט להדביק אותה שם.</p>
+    <a class="btn" id="link-simania" href="#" target="_blank" rel="noopener">לעמוד הספר בסימניה</a>
+  </div>
+
+  <!-- 2. המלצה לחברים -->
+  <div class="card">
+    <h2>לשלוח לחברים</h2>
+    <p>יש לכם מישהו שהספר הזה בדיוק בשבילו? ההודעה כבר כתובה, רק לבחור למי.</p>
+    <a class="btn alt" id="link-whatsapp" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+      לשלוח המלצה בוואטסאפ
+    </a>
+  </div>
+
+  <!-- 3. שיתוף ברשתות -->
+  <div class="card">
+    <h2>לשתף ברשתות חברתיות</h2>
+    <p>תמונה של הספר מהזווית שלכם, עם שורה אחת משלכם, שווה יותר מכל פרסומת. אפשר לתייג אותי.</p>
+    <button class="btn alt" id="btn-story">להעתיק טקסט מוכן לשיתוף</button>
+    <p class="note">מצלמים את העותק שלכם, מדביקים את הטקסט, מפרסמים.</p>
+  </div>
+
+  <!-- 4. הזמנת עותק -->
+  <div class="card">
+    <h2>להזמין עותק</h2>
+    <div class="order">
+      <img src="cover-web.jpg" alt="כריכת הספר עד החתונה זה יעבור">
+      <div class="grow">
+        <p>אפשר לרכוש את הספר בחנות שלי באתר הדסטארט: איסוף עצמי מירושלים, תל אביב וטבעון, או משלוח עד הבית.</p>
+        <a class="btn" id="link-order" href="https://headstart.co.il/project/89130" target="_blank" rel="noopener">לרכישה בחנות</a>
+        <a class="btn ghost" id="link-order-wa" href="#" target="_blank" rel="noopener">או בהודעה ישירה אליי</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    ספרים טובים עוברים מפה לאוזן.<br>
+    תודה <span class="heart">❤</span> אלה
+  </footer>
+</div>
+
+<div class="copied" id="copied">הטקסט הועתק</div>
+
+<script>
+/* ======== הגדרות: כל הלינקים במקום אחד ======== */
+const PAGE_URL = 'https://ellahsh.github.io/book/';
+const LINKS = {
+  // TODO: לעדכן אחרי שעמוד הספר קם בסימניה
+  simania:   '',
+  // הודעת המלצה שהקורא שולח לחבר
+  recommend: 'קראתי עכשיו את "עד החתונה זה יעבור" של אלה שטאל ונהניתי ממש. זה סיפור קליל והומוריסטי על הייאוש שבלמצוא זוגיות. נראה לי שיתאים לך. אפשר להזמין עותק כאן: ' + PAGE_URL,
+  // הזמנת עותק: עמוד ההדסטארט הוא ערוץ המכירה, וואטסאפ לאלה כגיבוי
+  orderPhone: '972546788307',
+  orderText:  'היי אלה! אשמח להזמין עותק של "עד החתונה זה יעבור" :)',
+  // טקסט מוכן לשיתוף ברשתות
+  story: 'סיימתי עכשיו את "עד החתונה זה יעבור" של אלה שטאל, ספר מתוק וקליל. לכל המיואשים\\מיואשות ממציאת זוגיות, זה בשבילכם. שווה בדיקה: ' + PAGE_URL,
+};
+
+/* ======== חיווט ======== */
+function setLink(id, url){
+  const el = document.getElementById(id);
+  if(url){ el.href = url; }
+  else { el.addEventListener('click', e => { e.preventDefault(); toast('העמוד בדרך, עוד כמה ימים'); }); }
+}
+setLink('link-simania', LINKS.simania);
+document.getElementById('link-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(LINKS.recommend);
+document.getElementById('link-order-wa').href = 'https://wa.me/' + LINKS.orderPhone + '?text=' + encodeURIComponent(LINKS.orderText);
+
+document.getElementById('btn-story').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(LINKS.story); toast('הטקסט הועתק'); }
+  catch(e){ prompt('להעתיק ידנית:', LINKS.story); }
+});
+
+function toast(msg){
+  const t = document.getElementById('copied');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ======== מדידה (GoatCounter, חינמי, בלי עוגיות) ========
+   1. נרשמים ב-goatcounter.com עם קוד אתר, למשל ellabook
+   2. מורידים את ההערה מהשורות למטה ומעדכנים את הקוד
+<script data-goatcounter="https://ellabook.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>
+   מדידת מקור הגעה: לכל ערוץ נותנים כתובת עם פרמטר, למשל
+   ?s=card (כרטיס מודפס) ?s=chat (תגובה בוואטסאפ) ?s=event (ההשקה)
+   GoatCounter מציג כל וריאציה כעמוד נפרד, אז הפילוח מגיע בחינם. */
+document.querySelectorAll('a.btn, button.btn').forEach(el => {
+  el.addEventListener('click', () => {
+    if(window.goatcounter && window.goatcounter.count){
+      window.goatcounter.count({path: 'click-' + el.id, event: true});
+    }
+  });
+});
+</script>
+</body>
+</html>

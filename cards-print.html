@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>כרטיסי QR לספר - גיליון הדפסה A4</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* צבעים מדויקים מתוך כריכת הספר */
+    --sea:#426ab3; --qr-navy:#243d85; --pink:#f8aaa0; --sky:#d0d6e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Heebo',sans-serif;background:#eee}
+  @page{size:A4;margin:10mm}
+  .sheet{
+    width:210mm;min-height:297mm;margin:0 auto;background:#fff;
+    padding:12mm 15mm;
+    display:grid;grid-template-columns:85mm 85mm;grid-auto-rows:55mm;
+    gap:6mm;justify-content:center;align-content:start;
+  }
+  @media print{
+    body{background:#fff}
+    .sheet{margin:0;padding:0;width:auto;min-height:auto}
+    .hint{display:none}
+  }
+  .card{
+    width:85mm;height:55mm;
+    border:0.3mm dashed #aeb8cd;           /* קו חיתוך */
+    border-radius:3mm;
+    background:var(--sky);
+    print-color-adjust:exact;-webkit-print-color-adjust:exact;
+    overflow:hidden;position:relative;
+  }
+  .card h3{
+    color:var(--sea);font-weight:800;font-size:14pt;line-height:1.1;
+    margin:4.5mm 6mm 0;
+  }
+  .card p.body{
+    color:var(--sea);font-weight:400;font-size:8.2pt;line-height:1.45;
+    margin:1.6mm 6mm 0;max-width:48mm;
+  }
+  .balloon-img{
+    position:absolute;top:2.5mm;left:6.5mm;height:12mm;width:auto;
+  }
+  .qr{
+    position:absolute;left:5mm;top:16mm;
+    width:23mm;height:23mm;background:#fff;border-radius:2mm;
+    padding:1.5mm;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  }
+  .qr svg{width:100%;height:100%;display:block}
+  .band{
+    position:absolute;bottom:0;left:0;right:0;height:11mm;
+    background:var(--sea);
+    print-color-adjust:exact;-webkit-print-color-adjust:exact;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 6mm 0 5mm;
+  }
+  .band .brand{line-height:1.35}
+  .band .title{color:var(--pink);font-weight:800;font-size:8pt;display:block}
+  .band .tag{color:#eef1f7;font-weight:300;font-size:6.8pt;display:block}
+  .band .thanks{color:var(--pink);font-weight:600;font-size:7.5pt;width:23mm;text-align:center}
+  .hint{max-width:210mm;margin:10px auto;font-size:13px;color:#555;line-height:1.6}
+</style>
+</head>
+<body>
+<p class="hint">
+  גיליון A4 עם 8 כרטיסים בגודל ויזיטקארד (85×55 מ"מ). להדפיס על נייר 250-300 גרם ולחתוך לפי הקו המקווקו.
+  בהדפסה ביתית: קובץ &gt; הדפסה, לוודא שקנה המידה 100% (לא Fit to page) ולסמן "Background graphics" כדי שהרקע יודפס.
+  לפני הדפסת כמות: להדפיס עמוד אחד ולסרוק את ה-QR עם המצלמה של הטלפון.
+</p>
+<div class="sheet">
+  <!-- כרטיס אחד, משוכפל 8 פעמים -->
+  <div class="card">
+    <img class="balloon-img" src="balloon.png" alt="">
+    <h3>סיימתם לקרוא?</h3>
+    <p class="body">אם הספר נגע בכם, הצחיק אתכם או נשאר איתכם גם אחרי שסגרתם אותו, עזרו לו להגיע לעוד מישהו.</p>
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37"><path stroke="#243d85" d="M4 4.5h7m1 0h2m1 0h3m4 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m5 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h3m3 0h1m-20 1h1m2 0h11m1 0h3m1 0h3m2 0h1m1 0h3m-28 1h3m1 0h1m2 0h2m4 0h2m1 0h3m3 0h2m1 0h2m-28 1h7m4 0h2m1 0h3m3 0h3m1 0h1m1 0h1m-27 1h1m4 0h1m1 0h1m1 0h1m1 0h2m4 0h1m4 0h4m2 0h1m-29 1h1m5 0h1m3 0h5m3 0h1m1 0h1m1 0h2m4 0h1m-27 1h1m2 0h1m2 0h2m4 0h2m1 0h2m2 0h8m-29 1h4m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-29 1h1m2 0h2m2 0h1m4 0h5m4 0h1m1 0h1m2 0h1m1 0h1m-27 1h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m6 0h1m1 0h1m-26 1h1m1 0h2m1 0h1m1 0h1m2 0h3m2 0h1m1 0h4m3 0h1m1 0h2m-28 1h2m1 0h1m1 0h3m1 0h1m1 0h5m2 0h2m1 0h1m1 0h3m2 0h1m-29 1h4m1 0h1m1 0h1m1 0h5m1 0h2m1 0h3m2 0h1m1 0h2m-27 1h7m2 0h2m2 0h1m3 0h1m2 0h8m-20 1h6m1 0h4m1 0h1m3 0h2m-26 1h7m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h5m1 0h2m9 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h4m1 0h3m4 0h1m1 0h4m1 0h1m-29 1h7m1 0h1m3 0h1m6 0h4m1 0h1"/></svg></div>
+    <div class="band">
+      <span class="brand">
+        <span class="title">עד החתונה זה יעבור · אלה שטאל</span>
+        <span class="tag">ספרים טובים עוברים מפה לאוזן</span>
+      </span>
+      <span class="thanks">תודה, אלה ❤</span>
+    </div>
+  </div>
+</div>
+<script>
+  // שכפול הכרטיס ל-8 עותקים בגיליון
+  const sheet = document.querySelector('.sheet');
+  const card = sheet.querySelector('.card');
+  for(let i=0;i<7;i++) sheet.appendChild(card.cloneNode(true));
+</script>
+</body>
+</html>
